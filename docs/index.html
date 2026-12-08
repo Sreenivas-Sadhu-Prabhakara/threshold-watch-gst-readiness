@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Threshold Watch — GST Readiness · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for Indian retailers: log turnover as you go and get warned before it crosses the GST registration, composition and e-invoice limits, with the deadline that follows each one, plus an e-way bill check per consignment.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Threshold Watch <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Retail · India</p>
+    <h1>Know before your turnover changes your GST duties</h1>
+    <p class="lede">A kirana store that grows does not get a letter when it needs to register for GST, when its composition option lapses, or when its B2B bills must start carrying an IRN. The line is crossed on an ordinary day and the clock starts then. Threshold Watch keeps a running log of your turnover, measures it against each line, warns you before you reach it, and tells you what changes and by when once you have.</p>
+    <div class="who">
+      <span class="pill">Kirana stores, small distributors, growing retailers</span>
+      <span class="pill reg">CGST Act 2017 ss. 10, 22, 24, 25 · CGST Rules r. 48(4), r. 138</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>It keeps a turnover log.</strong> Daily takings, weekly totals or one figure a month dated the last day of the month — whatever you already write down. Amounts are typed the way Indians write them (<code>4,25,000</code>, <code>4.25L</code>, <code>1.2 cr</code>) and kept to the paisa in integers; nothing is ever rounded through a floating-point number. A credit note goes in as a minus.</p>
+    <p><strong>It measures the financial year against three lines.</strong> For the year running from 1 April, it adds up your aggregate turnover and sets it against:</p>
+    <ul>
+      <li>the <strong>registration limit</strong> — ₹40 lakh for a supplier only of goods in most States, ₹20 lakh for services, lower in a few States;</li>
+      <li>the <strong>composition limit</strong> — ₹1.5 crore for most traders;</li>
+      <li>the <strong>e-invoice limit</strong> — ₹5 crore, tested against every year since 2017-18.</li>
+    </ul>
+    <p><strong>It warns before each line.</strong> Two warning lines, at 75% and 90% of each limit by default, and a run-rate projection over the last 90 days (or since 1 April, or from your own monthly forecast) that names the day you are likely to cross. A line you are on pace to cross within 30 days is marked near, whatever the percentage.</p>
+    <p><strong>It says what changes, and by when.</strong> Once a line is crossed it records the day it happened and works out the deadline that follows: 30 days to apply for registration, the day the composition option lapsed, 1 April for e-invoicing.</p>
+    <p><strong>It checks consignments against the e-way bill rule.</strong> Enter the goods value, the GST and any exempt goods on the invoice; it works out the consignment value the way rule 138 defines it and tells you whether the load needs an e-way bill, or is close.</p>
+
+    <h2>Worked example</h2>
+    <p>A kirana store in a State that uses the ₹40 lakh goods limit, not registered, logs ₹4,00,000 at the end of every month from April 2025. On 8 December 2025:</p>
+    <pre>Turnover so far, 2025-26        ₹32,00,000   (April to November)
+Registration (₹40 lakh)         80.0% used   → watch
+Run-rate, last 90 days          ₹12,00,000 over 90 days ≈ ₹4,05,555.55 a month
+Projected crossing              about 2026-02-07, 61 days from now
+Composition (₹1.5 crore)        21.3% used   → clear
+E-invoice (₹5 crore)            6.4% used    → clear</pre>
+    <p>The Diwali week brings ₹9,00,000, logged on 5 December. The picture changes the same day:</p>
+    <pre>Turnover so far                 ₹41,00,000
+Registration                    crossed on 2025-12-05
+Deadline                        2026-01-04 — apply for registration (s.25(1)), 27 days from now
+December row                    ₹9,00,000 · running total ₹41,00,000 · Registration</pre>
+    <p>Exactly ₹40,00,000 is not crossed: section 22 bites when turnover <em>exceeds</em> the limit, and the tool tests one paisa over.</p>
+
+    <h2>The rules it implements</h2>
+    <h3>Registration</h3>
+    <p><strong>CGST Act 2017, section 22(1)</strong>: a supplier is liable to register in a State from which it makes taxable supplies once its aggregate turnover in a financial year exceeds ₹20 lakh (₹10 lakh in some special category States). <strong>Notification No. 10/2019-Central Tax</strong> raised the limit to ₹40 lakh for persons exclusively supplying goods, with exceptions (ice cream, pan masala, tobacco) and with some States opting out. <strong>Section 25(1)</strong> gives thirty days from the day of becoming liable to apply. <strong>Section 24(i)</strong> makes registration compulsory, whatever the turnover, for anyone making inter-State taxable supplies — the tool asks whether you supply goods across State lines and says so if you do.</p>
+    <h3>Composition</h3>
+    <p><strong>Section 10(1)</strong> opens the composition scheme to a registered person whose aggregate turnover in the <em>preceding</em> financial year did not exceed the notified limit (₹1.5 crore for most, under Notification No. 14/2019-Central Tax; lower in some special category States; a separate, lower limit for services under section 10(2A)). <strong>Section 10(2)</strong> rules some businesses out whatever their turnover, including those making inter-State outward supplies. <strong>Section 10(3)</strong>: the option lapses from the day aggregate turnover during the year exceeds the limit. If you have opted in, the tool tells you the day it lapsed and reminds you of the intimation of withdrawal in FORM GST CMP-04, within seven days under rule 6 of the CGST Rules — labelled check current rules. If you have not, it tells you whether composition will be open to you next year.</p>
+    <h3>E-invoicing</h3>
+    <p><strong>CGST Rules 2017, rule 48(4)</strong>, with <strong>Notification No. 13/2020-Central Tax</strong> as amended: a registered person whose aggregate turnover in <em>any</em> preceding financial year from 2017-18 onwards exceeded the notified limit must report B2B invoices to the Invoice Registration Portal and obtain an IRN. The limit has been lowered in steps and has been ₹5 crore since 1 August 2023. The tool checks every year it has a figure for, logged or typed in from your books, and if this year's turnover passes the limit tells you e-invoicing starts on the next 1 April.</p>
+    <h3>E-way bills</h3>
+    <p><strong>CGST Rules 2017, rule 138</strong>: goods may not be moved without an e-way bill when the consignment value exceeds ₹50,000. Consignment value is the value of the goods together with the GST and cess charged, leaving out exempt goods billed on the same invoice. States may set a different limit for movement within the State, so the intra-State figure is separate and editable.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+git clone https://github.com/Sreenivas-Sadhu-Prabhakara/threshold-watch-gst-readiness
+cd threshold-watch-gst-readiness
+go build -o threshold-watch-gst-readiness .
+./threshold-watch-gst-readiness
+
+# choose a different port or data file
+./threshold-watch-gst-readiness -addr 127.0.0.1:8137 -data ~/turnover.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <ol class="steps">
+      <li>Under <strong>Limits &amp; data</strong>, pick the preset nearest your business and check each figure against current rules. Tick whether you are registered, on composition, or supplying goods across State lines.</li>
+      <li>Type in full-year turnover for past years from your books, so the e-invoice test can see them.</li>
+      <li>Log turnover as you go under <strong>Turnover log</strong>, or import a CSV of <code>date, amount, note</code>.</li>
+      <li>Open <strong>Where you stand</strong> each week. Change the as-of date to look back or ahead.</li>
+    </ol>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It is written with owner-only permissions, atomically (a temporary file renamed into place), so an interrupted write cannot corrupt it. The interface is embedded in the binary and makes <strong>no outbound network call of any kind</strong>: no account, no telemetry, no connection to the GST portal.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Three lines, one view</h3><p>Registration, composition and e-invoice, each with a meter, headroom, status and the rule it comes from.</p></div>
+      <div class="feat"><h3>Warned before, not after</h3><p>Two warning lines you set, and a run-rate projection that names the day you will probably cross.</p></div>
+      <div class="feat"><h3>Deadlines that follow</h3><p>The day a line was crossed and what is due by when: 30 days to register, the day composition lapsed, the 1 April e-invoicing starts.</p></div>
+      <div class="feat"><h3>E-way bill check</h3><p>Consignment value worked out as rule 138 defines it, against the inter-State and your State's intra-State limit.</p></div>
+      <div class="feat"><h3>Exact money</h3><p>Integer paise throughout, Indian digit grouping, lakh and crore shorthand accepted.</p></div>
+      <div class="feat"><h3>Spreadsheet in and out</h3><p>The log exports as CSV and imports by merge or replace; a bad row is named, not fatal.</p></div>
+    </div>
+
+    <h2>Where we stopped short</h2>
+    <details class="assumptions">
+      <summary>Every figure, and what it is based on</summary>
+      <p><strong>₹40 lakh, ₹20 lakh, ₹10 lakh registration limits.</strong> Section 22(1) and Notification No. 10/2019-Central Tax. Which applies depends on your State and what you supply; the presets do not name States because which States adopted which figure is for you to confirm.</p>
+      <p><strong>₹1.5 crore, ₹75 lakh, ₹50 lakh composition limits.</strong> Section 10(1), 10(2A) and the notifications under them. Editable; check current rules.</p>
+      <p><strong>₹5 crore e-invoice limit.</strong> Rule 48(4) as notified from 1 August 2023. Editable; certain classes of business are exempt from e-invoicing whatever their turnover, and the tool does not test for those.</p>
+      <p><strong>₹50,000 e-way bill limit.</strong> Rule 138. The intra-State figure is separate because States can set their own.</p>
+      <p><strong>Warning lines 75% and 90%, 90-day run-rate, 30-day near window.</strong> This tool's own conventions, not rules. All editable except the 30-day window.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>Limits change by notification and differ by State.</strong> Every limit here is a starting point you can edit, and the arithmetic follows your figure.</p>
+      <p>This is a planning aid. It is not legal or tax advice, it files nothing, and it knows only the turnover you log: aggregate turnover counts every business on your PAN across India, exempt sales included, and a figure you leave out cannot be seen. Confirm with the GST portal, your jurisdictional office or a tax practitioner before you act.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

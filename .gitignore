@@ -1,0 +1,15 @@
+# the built binary
+/threshold-watch-gst-readiness
+/threshold-watch-gst-readiness.exe
+
+# the turnover log — a business's own figures, never commit them
+*-data.json
+*-data.json.tmp-*
+turnover-log.csv
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

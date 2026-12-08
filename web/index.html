@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Threshold Watch — GST Readiness · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Threshold Watch <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag datafile" id="data-file" title="Where your log is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Retail · India</p>
+    <h1>Know before your turnover changes your GST duties</h1>
+    <p class="lede">Log your turnover as you go. Threshold Watch measures it against the GST registration, composition and e-invoice limits, warns you before each line is crossed, and says what changes and by when once it is. It also checks each consignment against the e-way bill limit.</p>
+    <div class="who">
+      <span class="pill">Kirana stores, small distributors, growing retailers</span>
+      <span class="pill reg">CGST Act 2017 ss. 10, 22, 24, 25 · CGST Rules r. 48(4), r. 138</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="asofline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">today, or any day to look back or ahead</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <p class="fyline" id="fy-line"></p>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="stand" aria-pressed="true">Where you stand</button>
+    <button type="button" data-tab="log" aria-pressed="false">Turnover log</button>
+    <button type="button" data-tab="eway" aria-pressed="false">E-way bill check</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Limits &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- where you stand -->
+  <section class="card panel" id="panel-stand">
+    <h2>Where your turnover stands against each line</h2>
+    <div class="summary" id="summary"></div>
+    <div id="lines"></div>
+    <p class="empty" id="stand-empty" hidden>Nothing logged yet. Add your turnover under <strong>Turnover log</strong> — daily takings, weekly totals, or one figure per month dated the last day of the month.</p>
+
+    <h3 class="sub">This financial year, month by month</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="months-table">
+        <thead><tr><th>Month</th><th class="num">Turnover</th><th class="num">Running total</th><th>Line crossed</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">Financial years on record</h3>
+    <p class="hint">E-invoicing turns on if turnover in <em>any</em> year from 2017-18 was above the limit, so earlier years matter. Type in full-year totals from your books under Limits &amp; data.</p>
+    <div class="tablewrap">
+      <table class="breakdown" id="years-table">
+        <thead><tr><th>Year</th><th class="num">Aggregate turnover</th><th>Source</th><th>Above</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Every limit is measured on <strong>aggregate turnover</strong>: all taxable, exempt and export sales and inter-State supplies to your own branches, for every business on your PAN across India, before GST. It leaves out the GST itself and purchases on which you pay tax under reverse charge. This tool only sees what you log.</p>
+  </section>
+
+  <!-- log -->
+  <section class="card panel" id="panel-log" hidden>
+    <h2>Turnover log</h2>
+    <form id="entry-form" class="entryform" autocomplete="off">
+      <input type="hidden" id="entry-id" value="0">
+      <div class="field">
+        <label for="entry-date">Date <span class="hint">the day, or the last day of the period</span></label>
+        <div class="inp"><input type="date" id="entry-date" required></div>
+      </div>
+      <div class="field">
+        <label for="entry-amount">Turnover <span class="hint">₹, before GST; minus for a credit note</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="entry-amount" inputmode="decimal" placeholder="4,25,000" required></div>
+      </div>
+      <div class="field">
+        <label for="entry-note">Note <span class="hint">optional</span></label>
+        <input type="text" id="entry-note" maxlength="200" placeholder="November, counter + UPI">
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="entry-save">Add to log</button>
+        <button class="btn ghost" type="button" id="entry-cancel" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <p class="hint">Amounts take Indian grouping and shorthand: <code>4,25,000</code>, <code>4.25L</code>, <code>1.2 cr</code>. Money is kept to the paisa, never rounded.</p>
+    <div class="tablewrap">
+      <table class="breakdown logtable" id="log-table">
+        <thead><tr><th>Date</th><th class="num">Amount</th><th>Note</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="log-empty" hidden>No entries yet.</p>
+  </section>
+
+  <!-- e-way -->
+  <section class="card panel" id="panel-eway" hidden>
+    <h2>Does this consignment need an e-way bill?</h2>
+    <p class="hint">Rule 138 of the CGST Rules: goods may not move without an e-way bill when the consignment value is above the limit. The value is the goods plus the GST and cess charged on them; exempt goods on the same invoice are left out. A State may set its own limit for movement inside it — set it under Limits &amp; data.</p>
+    <div id="cons-rows"></div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="cons-add">Add a consignment</button>
+      <button class="btn primary" type="button" id="cons-check">Check</button>
+    </div>
+    <div id="eway-results"></div>
+    <p class="note">This checks value only. Some movements need an e-way bill whatever the value (for example inter-State movement for job work, and handicraft goods by an exempt dealer), and some goods are exempt from it. Check current rules for your goods.</p>
+  </section>
+
+  <!-- settings -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Limits &amp; data</h2>
+    <form id="profile-form" autocomplete="off">
+      <div class="field">
+        <label for="p-name">Business name <span class="hint">optional, for your own reference</span></label>
+        <input type="text" id="p-name" maxlength="120">
+      </div>
+
+      <h3 class="sub">Starting point</h3>
+      <div class="presetline">
+        <div class="field">
+          <label for="p-preset">Preset limits <span class="hint">replaces the five limits below</span></label>
+          <select id="p-preset"></select>
+        </div>
+        <button class="btn ghost" type="button" id="preset-apply">Apply preset</button>
+      </div>
+      <p class="hint" id="preset-note"></p>
+
+      <h3 class="sub">Limits <span class="basis">check current rules</span></h3>
+      <div class="row2">
+        <div class="field"><label for="p-reg">Registration limit <span class="hint">s.22(1)</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="p-reg" required></div></div>
+        <div class="field"><label for="p-comp">Composition limit <span class="hint">s.10(1)</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="p-comp" required></div></div>
+        <div class="field"><label for="p-einv">E-invoice limit <span class="hint">r.48(4)</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="p-einv" required></div></div>
+        <div class="field"><label for="p-ewayx">E-way bill, between States <span class="hint">r.138</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="p-ewayx" required></div></div>
+        <div class="field"><label for="p-eway">E-way bill, within your State <span class="hint">your State may differ</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="p-eway" required></div></div>
+      </div>
+
+      <h3 class="sub">Your business</h3>
+      <div class="checks">
+        <label><input type="checkbox" id="p-registered"> Already registered under GST</label>
+        <label><input type="checkbox" id="p-optcomp"> Opted for the composition scheme</label>
+        <label><input type="checkbox" id="p-interstate"> Makes inter-State taxable supplies of goods</label>
+      </div>
+
+      <h3 class="sub">Warnings and projection</h3>
+      <div class="row2">
+        <div class="field"><label for="p-watch">First warning at <span class="hint">% of each limit</span></label><div class="inp has-suf"><input type="number" id="p-watch" min="1" max="99" step="1" required><span class="suf">%</span></div></div>
+        <div class="field"><label for="p-urgent">Second warning at</label><div class="inp has-suf"><input type="number" id="p-urgent" min="1" max="99" step="1" required><span class="suf">%</span></div></div>
+        <div class="field"><label for="p-window">Run-rate window <span class="hint">days; 0 = since 1 April</span></label><div class="inp has-suf"><input type="number" id="p-window" min="0" max="366" step="1" required><span class="suf">days</span></div></div>
+        <div class="field"><label for="p-expect">Or your own forecast <span class="hint">₹ a month; blank to use the run-rate</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" id="p-expect"></div></div>
+      </div>
+
+      <h3 class="sub">Full-year turnover from your books</h3>
+      <p class="hint">For completed years you did not log here. A figure typed here wins over the log for that year.</p>
+      <div id="years-rows"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="year-add">Add a year</button>
+        <button class="btn primary" type="submit">Save settings</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Your data</h3>
+    <p class="hint">Everything is in one file on this machine: <code id="data-file-2"></code>. Back it up like any other file.</p>
+    <div class="btnrow">
+      <a class="btn ghost" href="/api/log.csv" download>Download log as CSV</a>
+    </div>
+    <div class="importline">
+      <div class="field">
+        <label for="import-file">Import a CSV <span class="hint">columns: date, amount, note</span></label>
+        <input type="file" id="import-file" accept=".csv,text/csv">
+      </div>
+      <div class="field">
+        <label for="import-mode">How</label>
+        <select id="import-mode">
+          <option value="merge">Merge into the log</option>
+          <option value="replace">Replace the whole log</option>
+        </select>
+      </div>
+      <button class="btn ghost" type="button" id="import-go">Import</button>
+    </div>
+  </section>
+
+  <p class="note">A planning aid, not legal or tax advice. It files nothing and is connected to no government system. Every limit here is editable because limits differ by State and by what you supply, and they are changed by notification — confirm them with the GST portal, your jurisdictional office or a tax practitioner before you act.</p>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Nothing leaves this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
