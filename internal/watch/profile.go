@@ -87,7 +87,7 @@ func Presets() []Preset {
 		{
 			Key:    "special",
 			Label:  "Special category State, lower limits",
-			Note:   "A few special category States have a ₹10 lakh registration limit (s.22(1) proviso) and a ₹75 lakh composition limit. Which States, and which figure, is for you to check.",
+			Note:   "A few special category States have a ₹10 lakh registration limit (s.22(1) proviso) and a ₹75 lakh composition limit for goods and restaurants. Services under s.10(2A) have ₹50 lakh there too. Which States, and which figure, is for you to check.",
 			Limits: withThresholds(10*Lakh, 75*Lakh),
 		},
 	}

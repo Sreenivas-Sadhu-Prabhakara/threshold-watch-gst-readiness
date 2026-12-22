@@ -100,6 +100,16 @@ a.btn:hover { text-decoration: none; }
   #data-file, .brand .tag { display: none; }
 }
 
+/* On a phone the last column gets a row of its own, so it is not cut off. */
+@media screen and (max-width: 720px) {
+  #months-table tr, #years-table tr { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; border-bottom: 1px solid var(--line); }
+  #months-table th, #months-table td, #years-table th, #years-table td { border: 0; }
+  #months-table th:nth-child(4), #years-table th:nth-child(4) { display: none; }
+  #months-table td:nth-child(4), #years-table td:nth-child(4) { grid-column: 1 / -1; padding-top: 0; }
+  #months-table td:nth-child(4)::before { content: "Line crossed: "; }
+  #years-table td:nth-child(4)::before { content: "Above the limit for: "; }
+  #months-table td:nth-child(4):empty { display: none; }
+}
 @media print {
   .tabs, .flash, .asofline, .btnrow, .entryform { display: none; }
   .panel { border: none; padding: 0; }

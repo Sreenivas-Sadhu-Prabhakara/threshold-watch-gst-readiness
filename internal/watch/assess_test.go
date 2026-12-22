@@ -362,3 +362,32 @@ func TestSavedServicesLimitIsQuestionedNotChanged(t *testing.T) {
 		t.Errorf("goods preset: %s", got.Notice)
 	}
 }
+
+// "Clear" on turnover is no comfort to a shop that sells goods on a marketplace.
+func TestRegistrationNamesMarketplaceSales(t *testing.T) {
+	b := NewBook()
+	put(t, b, "2023-04-30", 5*Lakh)
+	for asOf, enrol := range map[string]bool{"2023-09-30": false, "2023-10-01": true} {
+		got := line(t, Assess(b, day(t, asOf)), "registration").Headline
+		if !strings.Contains(got, "s.24(ix)") || strings.Contains(got, "enrolment number") != enrol {
+			t.Errorf("%s: %s", asOf, got)
+		}
+	}
+}
+
+// From 1 January 2027 e-invoicing is not only for invoices to business buyers.
+func TestSelfInvoicesNeedAnIRNFrom2027(t *testing.T) {
+	applies := NewBook()
+	applies.Profile.YearTotals["2024-25"] = 6 * Crore
+	for asOf, want := range map[string]bool{"2026-03-31": false, "2026-12-22": true, "2027-01-01": true} {
+		if got := line(t, Assess(applies, day(t, asOf)), "einvoice"); strings.Contains(strings.Join(got.Actions, " "), "self-invoices") != want {
+			t.Errorf("applies, %s: %v", asOf, got.Actions)
+		}
+	}
+	b := NewBook()
+	put(t, b, "2026-06-30", 6*Crore)
+	got := line(t, Assess(b, day(t, "2026-12-22")), "einvoice")
+	if said := strings.Join(got.Actions, " "); got.Status != StatusCrossed || !strings.Contains(said, "From the same 1 April your own self-invoices") || strings.Contains(said, "only to B2B") {
+		t.Errorf("crossed: %s %v", got.Status, got.Actions)
+	}
+}

@@ -43,7 +43,19 @@ const CompositionWithdrawalDays = 7
 // Act 2023 took goods out of the bar in s.10(2)(d); Notification
 // 28/2023-Central Tax, 31 July 2023, brought that into force.
 // https://gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-28-2023.pdf
+//
+// From the same day a seller below the registration limit may sell goods through
+// such an operator without registering, on conditions: Notification
+// 34/2023-Central Tax, 31 July 2023.
+// https://gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-34-2023.pdf
 var ecoGoodsFrom = time.Date(2023, time.October, 1, 0, 0, 0, 0, time.UTC)
+
+// selfInvoiceIRNFrom is the day e-invoicing reaches the buyer's own
+// self-invoices: Notification 04/2026-Central Tax.
+// https://www.lkslaw.com/insights/updates/indirect-tax-update/e-invoice-requirements-amended
+var selfInvoiceIRNFrom = time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)
+
+const selfInvoiceAction = " your own self-invoices need an IRN too: those for reverse-charge purchases from unregistered persons and for imports of services (Notification 04/2026-Central Tax)."
 
 // MinProjectionDays: with less history than this, no run-rate is offered.
 const MinProjectionDays = 14
@@ -371,6 +383,11 @@ func (a assessor) registration() Line {
 		return l
 	}
 	l.Headline = a.standing(l, fmt.Sprintf("you would then have %d days to apply for registration.", RegistrationDays))
+	l.Headline += " Selling goods through an e-commerce operator that collects tax at source needs registration whatever your turnover (s.24(ix))"
+	if !a.asOf.Before(ecoGoodsFrom) {
+		l.Headline += ", unless you sell within one State only and first get an enrolment number on the GST portal (Notification 34/2023-Central Tax)"
+	}
+	l.Headline += "."
 	if l.Status != StatusClear {
 		l.Actions = append(l.Actions,
 			"Get your PAN, Aadhaar, address proof for the shop and a bank account statement ready for the registration application.",
@@ -466,6 +483,9 @@ func (a assessor) einvoice() Line {
 			l.Headline = fmt.Sprintf("Your turnover in %s was %s (%s), above %s. E-invoicing applies to your B2B invoices now: each must be reported to the Invoice Registration Portal and carry an IRN and QR code.",
 				f, total, sourceText(source), l.LimitShort)
 			l.Actions = append(l.Actions, "Report every B2B invoice to the IRP for an IRN before giving it to the buyer. Bills to consumers (B2C) are not e-invoiced.")
+			if !a.fy.End().Before(selfInvoiceIRNFrom) {
+				l.Actions = append(l.Actions, "From 1 January 2027"+selfInvoiceAction)
+			}
 			return l
 		}
 	}
@@ -476,7 +496,10 @@ func (a assessor) einvoice() Line {
 		l.DeadlineWhat = "e-invoicing starts for B2B invoices"
 		l.Actions = append(l.Actions,
 			"Check your billing software can generate e-invoices (JSON upload to the IRP) or choose one that can.",
-			"Collect GSTINs of your business buyers now; e-invoicing applies only to B2B invoices.")
+			"Collect GSTINs of your business buyers now. Bills to consumers (B2C) are not e-invoiced.")
+		if !a.fy.End().Before(selfInvoiceIRNFrom) {
+			l.Actions = append(l.Actions, "From the same 1 April"+selfInvoiceAction)
+		}
 		return l
 	}
 	l.Headline = a.standing(l, fmt.Sprintf("e-invoicing would then apply to your B2B invoices from 1 April (%s).", next))
