@@ -34,6 +34,18 @@ type Preset struct {
 	Limits Limits `json:"limits"`
 }
 
+// Composition limits. GoodsComposition is for goods and restaurants: s.10(1)
+// with Notification 14/2019-Central Tax, from 1 April 2019. ServicesComposition
+// is for other services under s.10(2A).
+const (
+	GoodsComposition    = 150 * Lakh
+	ServicesComposition = 50 * Lakh
+)
+
+// smallServices is how much services a goods dealer may supply and stay under
+// s.10(1): its second proviso, from 1 February 2019.
+const smallServices = "up to 10% of last year's turnover in the State, or ₹5 lakh if that is more"
+
 func withThresholds(reg, comp Paise) Limits {
 	return Limits{
 		Registration:   reg,
@@ -52,19 +64,25 @@ func Presets() []Preset {
 			Key:    "goods",
 			Label:  "Goods only, most States",
 			Note:   "₹40 lakh registration limit for suppliers exclusively of goods (Notification 10/2019-Central Tax), ₹1.5 crore composition limit. Not available to suppliers of ice cream, pan masala or tobacco, and not adopted by every State — check current rules.",
-			Limits: withThresholds(40*Lakh, 150*Lakh),
+			Limits: withThresholds(40*Lakh, GoodsComposition),
 		},
 		{
 			Key:    "goods-20",
 			Label:  "Goods only, a State that kept ₹20 lakh",
 			Note:   "Some States did not adopt the ₹40 lakh limit for goods. Check which figure your State applies.",
-			Limits: withThresholds(20*Lakh, 150*Lakh),
+			Limits: withThresholds(20*Lakh, GoodsComposition),
+		},
+		{
+			Key:    "goods-services",
+			Label:  "Restaurant, or goods with a small part of services",
+			Note:   "₹20 lakh registration limit (CGST Act s.22(1)), ₹1.5 crore composition limit (s.10(1)). For a restaurant, or a goods dealer whose other services are " + smallServices + " — check current rules.",
+			Limits: withThresholds(20*Lakh, GoodsComposition),
 		},
 		{
 			Key:    "services",
-			Label:  "Services, or goods and services",
+			Label:  "Services, or goods with more services than that",
 			Note:   "₹20 lakh registration limit (CGST Act s.22(1)). Composition for a supplier of services under s.10(2A) has a lower limit, set here at ₹50 lakh — check current rules.",
-			Limits: withThresholds(20*Lakh, 50*Lakh),
+			Limits: withThresholds(20*Lakh, ServicesComposition),
 		},
 		{
 			Key:    "special",

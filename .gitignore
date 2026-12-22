@@ -13,3 +13,6 @@ turnover-log.csv
 *~
 .idea/
 .vscode/
+
+# scratch files of the build
+.tmp/

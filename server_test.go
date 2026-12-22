@@ -131,6 +131,22 @@ func TestEndToEnd(t *testing.T) {
 	}
 	call(t, s, "POST", "/api/preset?key=nope", "", 400)
 
+	// The button beside the notice sends the saved settings back with the
+	// limit it names, and nothing else changes.
+	if err := json.Unmarshal(call(t, s, "GET", "/api/report", "", 200), &report); err != nil {
+		t.Fatal(err)
+	}
+	form = state.Profile
+	form.EWayIntraState = "100000"
+	form.Composition, form.Preset = report.Lines[1].NoticeLimit, report.Lines[1].NoticePreset
+	body, _ = json.Marshal(form)
+	if err := json.Unmarshal(call(t, s, "PUT", "/api/profile", string(body), 200), &state); err != nil {
+		t.Fatal(err)
+	}
+	if p := state.Profile; p.Composition != "15000000" || p.Preset != "goods-services" || p.EWayIntraState != "100000" || p.Registration != "2000000" || p.YearTotals["2024-25"] != "3800000" {
+		t.Errorf("after taking the limit: %+v", p)
+	}
+
 	// Delete.
 	call(t, s, "DELETE", "/api/entry?id=1", "", 200)
 	call(t, s, "DELETE", "/api/entry?id=1", "", 404)

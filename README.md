@@ -32,7 +32,9 @@ Kirana stores, small distributors and growing retailers in India whose turnover 
 | Compulsory registration for inter-State taxable supplies, whatever the turnover | CGST Act 2017, s. 24(i) | Flag "inter-State supplies of goods" |
 | Composition open if preceding-year aggregate turnover did not exceed ₹1.5 crore (lower in some special category States) | CGST Act 2017, s. 10(1); Notification No. 14/2019-Central Tax | Composition line, next-year eligibility; **editable** |
 | Composition for suppliers of services, lower limit | CGST Act 2017, s. 10(2A) | Services preset ₹50L, **check current rules** |
+| A restaurant, or a goods dealer whose other services are up to 10% of last year's turnover in the State or ₹5 lakh, whichever is higher, has the ₹1.5 crore limit | CGST Act 2017, s. 10(1) and its second proviso, from 1 February 2019 ([summary](https://taxguru.in/goods-and-service-tax/cgst-act-wef-01-02-2019.html)) | Preset "Restaurant, or goods with a small part of services"; the 10% is stated, **not checked** |
 | No composition with inter-State outward supplies | CGST Act 2017, s. 10(2)(c) | Composition marked not open when flagged |
+| No composition for services supplied through an e-commerce operator that collects tax at source. Goods through one are allowed within the State since 1 October 2023; before that any such sale ruled the scheme out. Restaurant orders on which the operator pays the GST under s. 9(5) are not barred | CGST Act 2017, s. 10(2)(d), as amended by the Finance Act 2023, in force by [Notification 28/2023-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-28-2023.pdf), 31 July 2023; [Notification 36/2023-Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-36-2023.pdf), 4 August 2023 | Stated beside the eligibility line, by as-of date; **not checked** |
 | Composition option lapses on the day turnover exceeds the limit | CGST Act 2017, s. 10(3) | Lapse day shown; tax invoices from then |
 | Intimation of withdrawal, FORM GST CMP-04, within 7 days | CGST Rules 2017, r. 6 | Deadline shown, **labelled check current rules** |
 | E-invoice (IRN) for B2B invoices if aggregate turnover in any preceding FY from 2017-18 exceeded ₹5 crore (from 1 Aug 2023) | CGST Rules 2017, r. 48(4); Notification No. 13/2020-Central Tax, as amended | E-invoice line; applies now / from next 1 April; **editable** |
@@ -67,7 +69,7 @@ What it does **not** do:
 - **It does not file or connect to anything.** No GST portal, no IRP, no e-way bill portal. It tells you what is due; you do it.
 - **It knows only what you log.** Aggregate turnover is all-India on your PAN: taxable, exempt and export supplies, plus inter-State supplies between your own branches, before GST. Leave something out and the tool cannot see it.
 - **It does not decide which limit applies in your State.** The presets do not name States, because which States adopted the ₹40 lakh goods limit, and which count as special category for each test, has changed and is for you to confirm. Every limit is editable.
-- **It does not test every composition condition.** It covers turnover and the inter-State bar. Other bars under s. 10(2) (non-taxable supplies, supplies through e-commerce operators that collect TCS, notified manufacturers) and the cap on services alongside goods are mentioned, not checked.
+- **It does not test every composition condition.** It covers turnover and the inter-State bar. Other bars under s. 10(2) (non-taxable supplies, services through e-commerce operators that collect TCS, notified manufacturers) and the cap on services alongside goods are mentioned, not checked.
 - **It does not test e-invoicing exemptions.** Some classes of taxpayer are exempt whatever their turnover. It does not apply the IRP reporting time limit for larger taxpayers either.
 - **E-way bill check is by value only.** Movements that need an e-way bill whatever the value (inter-State job work, handicraft goods by an exempt dealer), exempted goods, Part B distance rules and validity periods are not modelled.
 - **No tax computation.** It does not work out GST payable, rates or returns.
@@ -75,6 +77,11 @@ What it does **not** do:
 - **The 30-day "near" window, the warning percentages and the 14-day minimum history before projecting** are this tool's conventions, not rules.
 
 Confirm every limit and deadline with the GST portal, your jurisdictional office or a tax practitioner before you act. This is a planning aid, not legal or tax advice.
+
+## Changes on 22 December 2026
+
+- The composition line no longer says that selling goods through an e-commerce operator rules you out. That bar ended on 1 October 2023 for goods sold within the State.
+- The preset for goods and services together set the composition limit at ₹50 lakh, which is for services under s. 10(2A). There is now a preset with ₹1.5 crore for restaurants and for goods with a small part of services. A saved limit is not changed: if you used the old preset, the composition line says so and offers the other limit in one click.
 
 ## License
 

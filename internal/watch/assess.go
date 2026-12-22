@@ -38,6 +38,13 @@ const RegistrationDays = 30
 // composition option has lapsed (CGST Rules 2017, r.6). Check current rules.
 const CompositionWithdrawalDays = 7
 
+// ecoGoodsFrom is the day a composition dealer could begin selling goods through
+// an e-commerce operator that collects tax at source, within the State. Finance
+// Act 2023 took goods out of the bar in s.10(2)(d); Notification
+// 28/2023-Central Tax, 31 July 2023, brought that into force.
+// https://gstcouncil.gov.in/sites/default/files/2024-05/gst-ct-28-2023.pdf
+var ecoGoodsFrom = time.Date(2023, time.October, 1, 0, 0, 0, 0, time.UTC)
+
 // MinProjectionDays: with less history than this, no run-rate is offered.
 const MinProjectionDays = 14
 
@@ -58,6 +65,11 @@ type Line struct {
 	DeadlineWhat  string   `json:"deadlineWhat"`
 	Headline      string   `json:"headline"`
 	Actions       []string `json:"actions"`
+	// Notice questions the limit itself. The interface puts a button beside it
+	// that sets the limit to NoticeLimit and the preset to NoticePreset.
+	Notice       string `json:"notice,omitempty"`
+	NoticeLimit  string `json:"noticeLimit,omitempty"`
+	NoticePreset string `json:"noticePreset,omitempty"`
 }
 
 // Projection is the run-rate the warnings are based on.
@@ -368,6 +380,18 @@ func (a assessor) registration() Line {
 }
 
 func (a assessor) composition() Line {
+	l := a.compositionLine()
+	p := a.book.Profile
+	if p.Preset == "services" && p.Limits.Composition == ServicesComposition && !p.InterStateGoods {
+		l.Notice = fmt.Sprintf("Your limit is %s, which is for a supplier of services under s.10(2A). If you run a restaurant, or sell goods with only a small part of services (%s), your limit is %s, or ₹75 lakh in some special category States. Until December 2026 this tool gave the %s limit to goods and services together.",
+			ServicesComposition.Short(), smallServices, GoodsComposition.Short(), ServicesComposition.Short())
+		l.NoticeLimit = GoodsComposition.Short()
+		l.NoticePreset = "goods-services"
+	}
+	return l
+}
+
+func (a assessor) compositionLine() Line {
 	p := a.book.Profile
 	limit := p.Limits.Composition
 	title := "Composition scheme"
@@ -420,7 +444,11 @@ func (a assessor) composition() Line {
 		return l
 	}
 	l.Headline = a.standing(l, fmt.Sprintf("composition would then not be open to you for %s.", next))
-	l.Headline += " Turnover is only one condition: s.10(2) also rules out, among others, inter-State outward supplies and selling through an e-commerce operator that collects tax at source."
+	eco := "supplying services through an e-commerce operator that collects tax at source. Goods sold through one are allowed within your State, and so are restaurant orders through a food app that pays the GST itself."
+	if a.asOf.Before(ecoGoodsFrom) {
+		eco = "selling through an e-commerce operator that collects tax at source."
+	}
+	l.Headline += " Turnover is only one condition: s.10(2) also rules out, among others, inter-State outward supplies and " + eco
 	return l
 }
 

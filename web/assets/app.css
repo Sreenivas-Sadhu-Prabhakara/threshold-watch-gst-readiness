@@ -39,9 +39,9 @@ input[type=checkbox] { accent-color: var(--tool); }
 .chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
 .chip.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
 .chip.bad::before { background: var(--bad); }
-.chip.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.warn { color: color-mix(in srgb, var(--warn) 80%, var(--ink)); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
 .chip.warn::before { background: var(--warn); }
-.chip.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.chip.ok { color: color-mix(in srgb, var(--ok) 80%, var(--ink)); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
 .chip.ok::before { background: var(--ok); }
 
 .basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px; font-weight: 500;

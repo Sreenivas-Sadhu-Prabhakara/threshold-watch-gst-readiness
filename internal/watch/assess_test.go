@@ -318,3 +318,47 @@ func TestProfileValidate(t *testing.T) {
 		}
 	}
 }
+
+// Goods sold through an e-commerce operator stopped ruling composition out on
+// 1 October 2023. Services still do.
+func TestEcommerceBarByDate(t *testing.T) {
+	b := NewBook()
+	put(t, b, "2023-04-30", 5*Lakh)
+	for asOf, goodsAllowed := range map[string]bool{"2023-09-30": false, "2023-10-01": true, "2026-12-22": true} {
+		got := line(t, Assess(b, day(t, asOf)), "composition").Headline
+		if strings.Contains(got, "Goods sold through one are allowed") != goodsAllowed || !strings.Contains(got, "e-commerce operator") {
+			t.Errorf("%s: %s", asOf, got)
+		}
+	}
+}
+
+func TestPresetCompositionLimits(t *testing.T) {
+	for key, want := range map[string]Paise{"goods": 150 * Lakh, "goods-20": 150 * Lakh, "goods-services": 150 * Lakh, "services": 50 * Lakh, "special": 75 * Lakh} {
+		pr, ok := PresetByKey(key)
+		if !ok || pr.Limits.Composition != want {
+			t.Errorf("%s: %v %s", key, ok, pr.Limits.Composition)
+		}
+	}
+	if pr, _ := PresetByKey("goods-services"); pr.Limits.Registration != 20*Lakh {
+		t.Errorf("goods-services registration %s", pr.Limits.Registration)
+	}
+}
+
+// Someone who took the old preset keeps ₹50 lakh until they say otherwise.
+func TestSavedServicesLimitIsQuestionedNotChanged(t *testing.T) {
+	b := NewBook()
+	pr, _ := PresetByKey("services")
+	b.Profile.Preset, b.Profile.Limits = pr.Key, pr.Limits
+	put(t, b, "2025-11-30", 60*Lakh)
+	got := line(t, Assess(b, day(t, "2025-12-01")), "composition")
+	if got.Status != StatusCrossed || got.Limit.Paise != 50*Lakh || got.NoticePreset != "goods-services" || !strings.Contains(got.Notice, "restaurant") {
+		t.Errorf("%+v", got)
+	}
+	b.Profile.Limits.Composition = 150 * Lakh
+	if got = line(t, Assess(b, day(t, "2025-12-01")), "composition"); got.Notice != "" || got.Status == StatusCrossed {
+		t.Errorf("after the change: %+v", got)
+	}
+	if got = line(t, Assess(NewBook(), day(t, "2025-12-01")), "composition"); got.Notice != "" {
+		t.Errorf("goods preset: %s", got.Notice)
+	}
+}

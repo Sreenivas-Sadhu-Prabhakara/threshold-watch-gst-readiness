@@ -161,6 +161,11 @@
       ]));
     }
     children.push(h("p", { class: "headline", text: l.headline }));
+    if (l.notice) {
+      children.push(h("p", { class: "headline", text: l.notice }));
+      children.push(h("div", { class: "btnrow" }, [h("button", { type: "button", class: "btn ghost",
+        text: "Change my limit to " + l.noticeLimit, onclick: function () { takeLimit(l); } })]));
+    }
     if (l.deadline) {
       var over = l.deadline < r.asOf;
       children.push(h("p", { class: "deadline" + (over ? " over" : ""), text: (over ? "Passed: " : "By ") + l.deadline + " — " + l.deadlineWhat }));
@@ -169,6 +174,17 @@
       children.push(h("ul", null, l.actions.map(function (a) { return h("li", { text: a }); })));
     }
     return h("article", { class: "tline " + st.cls }, children);
+  }
+
+  /* Changes the composition limit and nothing else in the saved settings. */
+  function takeLimit(l) {
+    var body = Object.assign({}, state.profile, { composition: l.noticeLimit, preset: l.noticePreset });
+    api("PUT", "/api/profile", body).then(function (s) {
+      state = s;
+      renderSettings();
+      flash("Composition limit changed to " + l.noticeLimit + ".");
+      return loadReport();
+    }).catch(fail);
   }
 
   // ---------- log ----------
